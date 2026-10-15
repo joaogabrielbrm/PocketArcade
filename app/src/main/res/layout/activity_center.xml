@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/centerScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingStart="20dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:id="@+id/centerContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/greeting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/lime"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/centerKicker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:letterSpacing="0.14"
+            android:text="@string/center_kicker"
+            android:textColor="@color/purple"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/centerTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/center_title"
+            android:textColor="@color/text_primary"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/centerSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="@string/center_subtitle"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/scannerCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_pill" android:contentDescription="@string/icon_scanner" android:padding="9dp" android:src="@drawable/ic_scanner" android:tint="@color/cyan" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/scanner_title" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/scanner_description" android:textColor="@color/text_secondary" android:textSize="13sp" />
+            <Button android:id="@+id/openScanner" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp" android:backgroundTint="@color/purple" android:text="@string/open_challenge" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/arenaCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_pill" android:contentDescription="@string/icon_arena" android:padding="9dp" android:src="@drawable/ic_arena" android:tint="@color/pink" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/arena_title" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/arena_description" android:textColor="@color/text_secondary" android:textSize="13sp" />
+            <Button android:id="@+id/openArena" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp" android:backgroundTint="@color/purple" android:text="@string/open_challenge" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/codeCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_pill" android:contentDescription="@string/icon_code" android:padding="9dp" android:src="@drawable/ic_vault" android:tint="@color/lime" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/code_title" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/code_description" android:textColor="@color/text_secondary" android:textSize="13sp" />
+            <Button android:id="@+id/openCode" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp" android:backgroundTint="@color/purple" android:text="@string/open_challenge" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/randomCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/bg_pill" android:contentDescription="@string/icon_randomizer" android:padding="9dp" android:src="@drawable/ic_randomizer" android:tint="@color/cyan" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:text="@string/randomizer_title" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/randomizer_description" android:textColor="@color/text_secondary" android:textSize="13sp" />
+            <Button android:id="@+id/openRandomizer" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp" android:backgroundTint="@color/purple" android:text="@string/open_challenge" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/closeSession"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/surface_raised"
+            android:text="@string/close_session"
+            android:textAllCaps="false"
+            android:textColor="@color/text_secondary"
+            app:cornerRadius="15dp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

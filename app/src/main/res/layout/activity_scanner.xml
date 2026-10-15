@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scannerScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:fillViewport="true"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:id="@+id/scannerContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button android:id="@+id/backButton" android:layout_width="wrap_content" android:layout_height="44dp" android:backgroundTint="@color/surface_raised" android:text="@string/back_button" android:textAllCaps="false" android:textColor="@color/text_primary" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:letterSpacing="0.12" android:text="@string/scanner_kicker" android:textColor="@color/cyan" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:id="@+id/scannerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/scanner_heading" android:textColor="@color/text_primary" android:textSize="25sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/scanner_description" android:textColor="@color/text_secondary" android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/messageInput"
+            android:layout_width="match_parent"
+            android:layout_height="118dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_field"
+            android:gravity="top|start"
+            android:hint="@string/scanner_hint"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="300"
+            android:padding="16dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/muted"
+            android:textSize="15sp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+            <Button android:id="@+id/analyzeButton" android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:backgroundTint="@color/purple" android:text="@string/analyze" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="14dp" />
+            <Button android:id="@+id/clearButton" android:layout_width="wrap_content" android:layout_height="50dp" android:layout_marginStart="9dp" android:backgroundTint="@color/surface_raised" android:text="@string/clear" android:textAllCaps="false" android:textColor="@color/text_primary" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/resultsPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/analysis_results" android:textColor="@color/lime" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/metric_characters" android:textColor="@color/text_secondary" android:textSize="13sp" /><TextView android:id="@+id/characterCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" /></LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="9dp" android:background="@color/line" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/metric_words" android:textColor="@color/text_secondary" android:textSize="13sp" /><TextView android:id="@+id/wordCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" /></LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="9dp" android:background="@color/line" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/metric_vowels" android:textColor="@color/text_secondary" android:textSize="13sp" /><TextView android:id="@+id/vowelCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" /></LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="9dp" android:background="@color/line" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/metric_reverse" android:textColor="@color/text_secondary" android:textSize="13sp" /><TextView android:id="@+id/reversedText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxWidth="155dp" android:maxLines="1" android:text="—" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" /></LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="9dp" android:background="@color/line" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal"><TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/metric_palindrome" android:textColor="@color/text_secondary" android:textSize="13sp" /><TextView android:id="@+id/palindromeValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" /></LinearLayout>
+        </LinearLayout>
+
+        <Button android:id="@+id/closeSessionButton" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:backgroundTint="@color/ink" android:text="@string/close_session" android:textAllCaps="false" android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

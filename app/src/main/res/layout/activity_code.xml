@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/codeScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:fillViewport="true"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
+    <LinearLayout android:id="@+id/codeContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <Button android:id="@+id/backButton" android:layout_width="wrap_content" android:layout_height="44dp" android:backgroundTint="@color/surface_raised" android:text="@string/back_button" android:textAllCaps="false" android:textColor="@color/text_primary" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:letterSpacing="0.12" android:text="@string/code_kicker" android:textColor="@color/lime" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/code_heading" android:textColor="@color/text_primary" android:textSize="25sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/code_description_long" android:textColor="@color/text_secondary" android:textSize="14sp" />
+
+        <LinearLayout android:id="@+id/codePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/bg_card_accent" android:orientation="vertical" android:padding="17dp">
+            <EditText android:id="@+id/codeInput" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/bg_field" android:gravity="center" android:hint="@string/code_hint" android:inputType="number" android:maxLength="4" android:padding="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/muted" android:textSize="16sp" android:letterSpacing="0.08" />
+            <TextView android:id="@+id/attemptCounter" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="11dp" android:gravity="center" android:text="@string/attempt_counter" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <Button android:id="@+id/tryButton" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="12dp" android:backgroundTint="@color/lime" android:text="@string/try_code" android:textAllCaps="false" android:textColor="@color/ink" android:textStyle="bold" app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/cluePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clue_heading" android:textColor="@color/purple" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.1" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <TextView android:id="@+id/clue0" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/bg_pill" android:gravity="center" android:text="•" android:textColor="@color/muted" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:id="@+id/clue1" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/bg_pill" android:gravity="center" android:text="•" android:textColor="@color/muted" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:id="@+id/clue2" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/bg_pill" android:gravity="center" android:text="•" android:textColor="@color/muted" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:id="@+id/clue3" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginStart="5dp" android:layout_weight="1" android:background="@drawable/bg_pill" android:gravity="center" android:text="•" android:textColor="@color/muted" android:textSize="20sp" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/clue_exact" android:textColor="@color/success" android:textSize="11sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/clue_present" android:textColor="@color/warning" android:textSize="11sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/clue_absent" android:textColor="@color/text_secondary" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/outcomePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="15dp" android:visibility="gone">
+            <TextView android:id="@+id/outcomeMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/lime" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/elapsedTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:textColor="@color/text_secondary" android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/history_heading" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.13" />
+            <TextView android:id="@+id/historyText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:lineSpacingExtra="7dp" android:text="@string/history_empty" android:textColor="@color/text_primary" android:textSize="13sp" />
+        </LinearLayout>
+        <Button android:id="@+id/newCodeButton" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="13dp" android:backgroundTint="@color/surface_raised" android:text="@string/new_code" android:textAllCaps="false" android:textColor="@color/text_primary" app:cornerRadius="14dp" />
+        <Button android:id="@+id/closeSessionButton" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:backgroundTint="@color/ink" android:text="@string/close_session" android:textAllCaps="false" android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,135 @@
+<resources>
+    <string name="app_name">Pocket Arcade</string>
+    <string name="brand">POCKET ARCADE</string>
+    <string name="course_credit">APLICAÇÕES MOBILE • PROJETO ACADÊMICO</string>
+    <string name="team_credit">Equipe: personalize nomes e matrículas</string>
+    <string name="course_name">Desenvolvimento de Aplicações para Dispositivos Móveis</string>
+    <string name="welcome_title">Seu próximo desafio começa aqui.</string>
+    <string name="welcome_subtitle">Entre na arcade e escolha como quer jogar.</string>
+    <string name="nickname_label">SEU APELIDO</string>
+    <string name="nickname_hint">Digite um apelido com 3+ caracteres</string>
+    <string name="enter_arcade">Entrar na arcade</string>
+    <string name="nickname_invalid">Seu apelido precisa ter pelo menos 3 caracteres.</string>
+    <string name="nickname_required">Digite seu apelido para continuar.</string>
+    <string name="hello_player">Olá, %1$s!</string>
+    <string name="center_kicker">CENTRAL DE DESAFIOS</string>
+    <string name="center_title">Qual vai ser a missão?</string>
+    <string name="center_subtitle">Quatro jogos rápidos. Um lugar só.</string>
+    <string name="scanner_title">Scanner de Mensagens</string>
+    <string name="scanner_description">Descubra as medidas escondidas em qualquer texto.</string>
+    <string name="arena_title">Arena</string>
+    <string name="arena_description">Pedra, papel e tesoura. Melhor de três.</string>
+    <string name="code_title">Cofre do Código</string>
+    <string name="code_description">Use as pistas de cor para descobrir os quatro dígitos.</string>
+    <string name="randomizer_title">Randomizador</string>
+    <string name="randomizer_description">Monte uma lista e deixe o acaso escolher.</string>
+    <string name="open_challenge">Jogar</string>
+    <string name="close_session">Encerrar sessão</string>
+    <string name="session_closed_after">Sessão encerrada após: %1$s</string>
+    <string name="back">Voltar</string>
+    <string name="back_button">‹  Voltar</string>
+    <string name="scanner_kicker">DESAFIO 01</string>
+    <string name="scanner_heading">Scanner de Mensagens</string>
+    <string name="scanner_hint">Escreva uma mensagem com pelo menos 3 caracteres</string>
+    <string name="analyze">Analisar texto</string>
+    <string name="clear">Limpar</string>
+    <string name="analysis_results">LEITURA DO TEXTO</string>
+    <string name="metric_characters">Caracteres sem espaços</string>
+    <string name="metric_words">Palavras</string>
+    <string name="metric_vowels">Vogais</string>
+    <string name="metric_reverse">Texto invertido</string>
+    <string name="metric_palindrome">Palíndromo</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="scanner_invalid">Escreva ao menos 3 caracteres para analisar.</string>
+    <string name="arena_kicker">DESAFIO 02</string>
+    <string name="arena_heading">Pedra, papel ou tesoura?</string>
+    <string name="arena_instruction">Escolha uma jogada</string>
+    <string name="player_label">VOCÊ</string>
+    <string name="device_label">ARCADE</string>
+    <string name="score_label">PLACAR</string>
+    <string name="score_format">%1$d  —  %2$d</string>
+    <string name="choose_rock">Pedra</string>
+    <string name="choose_paper">Papel</string>
+    <string name="choose_scissors">Tesoura</string>
+    <string name="rock_button_label">✊\nPedra</string>
+    <string name="paper_button_label">✋\nPapel</string>
+    <string name="scissors_button_label">✌\nTesoura</string>
+    <string name="tie_result">Empate! Tente outra vez.</string>
+    <string name="arena_idle">Faça sua jogada para iniciar a partida.</string>
+    <string name="win_round">Você venceu esta rodada!</string>
+    <string name="lose_round">A arcade venceu esta rodada.</string>
+    <string name="match_won">VITÓRIA • você levou a melhor!</string>
+    <string name="match_lost">FIM DE JOGO • a arcade venceu.</string>
+    <string name="match_tied">Empate! Ninguém pontua.</string>
+    <string name="match_over">Partida encerrada. Inicie outra para jogar.</string>
+    <string name="new_match">Nova partida</string>
+    <string name="code_kicker">DESAFIO 03</string>
+    <string name="code_heading">Cofre do Código Secreto</string>
+    <string name="code_description_long">O cofre guarda 4 dígitos diferentes. Você tem 8 tentativas.</string>
+    <string name="code_hint">Digite quatro dígitos diferentes</string>
+    <string name="try_code">Testar código</string>
+    <string name="attempt_counter">Tentativa %1$d de 8</string>
+    <string name="history_heading">HISTÓRICO</string>
+    <string name="clue_heading">PISTAS DA ÚLTIMA TENTATIVA</string>
+    <string name="history_empty">Suas tentativas aparecerão aqui.</string>
+    <string name="code_invalid_length">Digite exatamente quatro números.</string>
+    <string name="code_invalid_repeat">Cada dígito precisa ser diferente.</string>
+    <string name="code_win">COFRE ABERTO! Código descoberto em %1$d tentativas.</string>
+    <string name="code_lose">O cofre resistiu. O código era %1$s.</string>
+    <string name="code_elapsed">Tempo: %1$d s</string>
+    <string name="code_attempt_line">%1$d.  %2$s   •   %3$d dígitos certos</string>
+    <string name="new_code">Novo código</string>
+    <string name="clue_exact">Verde: dígito e posição certos</string>
+    <string name="clue_present">Amarelo: dígito certo, posição errada</string>
+    <string name="clue_absent">Cinza: dígito não está no código</string>
+    <string name="random_kicker">DESAFIO 04</string>
+    <string name="random_heading">Randomizador</string>
+    <string name="random_description">Adicione opções e sorteie por categoria.</string>
+    <string name="item_hint">Digite uma palavra ou opção</string>
+    <string name="add_item">Adicionar</string>
+    <string name="draw_item">Sortear</string>
+    <string name="toggle_layout_list">Ver em grade</string>
+    <string name="toggle_layout_grid">Ver em lista</string>
+    <string name="empty_items">Sua lista está vazia. Adicione a primeira opção!</string>
+    <string name="item_added">Opção adicionada à lista.</string>
+    <string name="item_deleted">Opção removida.</string>
+    <string name="item_required">Digite uma opção antes de adicionar.</string>
+    <string name="draw_empty">Não há opções nesta categoria para sortear.</string>
+    <string name="draw_result">Saiu: %1$s</string>
+    <string name="selected_item">ESCOLHA DA RODADA</string>
+    <string name="long_press_delete">Toque e segure uma opção para removê-la.</string>
+    <string name="options_heading">OPÇÕES CADASTRADAS</string>
+    <string name="icon_scanner">Ícone do Scanner de Mensagens</string>
+    <string name="icon_arena">Ícone da Arena</string>
+    <string name="icon_code">Ícone do Cofre do Código</string>
+    <string name="icon_randomizer">Ícone do Randomizador</string>
+    <string name="category_label">Categoria</string>
+    <string name="category_input_label">CATEGORIA DA OPÇÃO</string>
+    <string-array name="categories">
+        <item>Filmes</item>
+        <item>Comidas</item>
+        <item>Lugares</item>
+        <item>Desafios</item>
+    </string-array>
+    <string-array name="sample_movies">
+        <item>O Auto da Compadecida</item>
+        <item>Interestelar</item>
+        <item>Homem-Aranha no Aranhaverso</item>
+    </string-array>
+    <string-array name="sample_foods">
+        <item>Coxinha</item>
+        <item>Açaí</item>
+        <item>Lasanha</item>
+    </string-array>
+    <string-array name="sample_places">
+        <item>Praia</item>
+        <item>Museu</item>
+        <item>Parque</item>
+    </string-array>
+    <string-array name="sample_challenges">
+        <item>Dança por 30 segundos</item>
+        <item>Conte uma curiosidade</item>
+        <item>Imite um animal</item>
+    </string-array>
+</resources>

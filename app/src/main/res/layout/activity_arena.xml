@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/arenaScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:fillViewport="true"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
+    <LinearLayout android:id="@+id/arenaContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <Button android:id="@+id/backButton" android:layout_width="wrap_content" android:layout_height="44dp" android:backgroundTint="@color/surface_raised" android:text="@string/back_button" android:textAllCaps="false" android:textColor="@color/text_primary" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:letterSpacing="0.12" android:text="@string/arena_kicker" android:textColor="@color/pink" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/arena_heading" android:textColor="@color/text_primary" android:textSize="25sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/arena_instruction" android:textColor="@color/text_secondary" android:textSize="14sp" />
+
+        <LinearLayout android:id="@+id/roundPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:background="@drawable/bg_card_accent" android:gravity="center" android:orientation="horizontal" android:padding="18dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_label" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" />
+                <TextView android:id="@+id/playerMove" android:layout_width="72dp" android:layout_height="72dp" android:layout_marginTop="8dp" android:background="@drawable/bg_pill" android:gravity="center" android:text="?" android:textColor="@color/lime" android:textSize="32sp" android:textStyle="bold" />
+                <TextView android:id="@+id/playerMoveName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="—" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:text="VS" android:textColor="@color/purple" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/device_label" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" />
+                <TextView android:id="@+id/deviceMove" android:layout_width="72dp" android:layout_height="72dp" android:layout_marginTop="8dp" android:background="@drawable/bg_pill" android:gravity="center" android:text="?" android:textColor="@color/cyan" android:textSize="32sp" android:textStyle="bold" />
+                <TextView android:id="@+id/deviceMoveName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="—" android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/roundResult" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:gravity="center" android:text="@string/arena_idle" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="22dp" android:text="@string/score_label" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.14" />
+        <TextView android:id="@+id/scoreValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="2dp" android:text="@string/score_format" android:textColor="@color/lime" android:textSize="36sp" android:textStyle="bold" />
+
+        <LinearLayout android:id="@+id/choiceButtons" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="horizontal">
+            <Button android:id="@+id/rockButton" android:layout_width="0dp" android:layout_height="78dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:backgroundTint="@color/surface_raised" android:contentDescription="@string/choose_rock" android:text="@string/rock_button_label" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" app:cornerRadius="17dp" />
+            <Button android:id="@+id/paperButton" android:layout_width="0dp" android:layout_height="78dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:backgroundTint="@color/surface_raised" android:contentDescription="@string/choose_paper" android:text="@string/paper_button_label" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" app:cornerRadius="17dp" />
+            <Button android:id="@+id/scissorsButton" android:layout_width="0dp" android:layout_height="78dp" android:layout_marginStart="5dp" android:layout_weight="1" android:backgroundTint="@color/surface_raised" android:contentDescription="@string/choose_scissors" android:text="@string/scissors_button_label" android:textAllCaps="false" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="17dp" />
+        </LinearLayout>
+
+        <Button android:id="@+id/newMatchButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="13dp" android:backgroundTint="@color/purple" android:text="@string/new_match" android:textAllCaps="false" android:textColor="@color/white" android:textStyle="bold" app:cornerRadius="15dp" />
+        <Button android:id="@+id/closeSessionButton" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:backgroundTint="@color/ink" android:text="@string/close_session" android:textAllCaps="false" android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
