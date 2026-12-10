@@ -1,82 +1,29 @@
 package com.example.pocketarcade;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.inputmethod.EditorInfo;
-import android.widget.Toast;
-
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.pocketarcade.databinding.ActivityMainBinding;
-
 public class MainActivity extends AppCompatActivity {
-    private ActivityMainBinding binding;
-    private boolean navigationPending;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        ActivityLog.lifecycle("MainActivity", "onCreate");
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-        binding.enterButton.setOnClickListener(view -> enterArcade());
-        binding.nicknameInput.setOnEditorActionListener((view, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) {
-                enterArcade();
-                return true;
-            }
-            return false;
+    private EditText nickname;
+    private TextView record;
+    private SharedPreferences prefs;
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state); setContentView(R.layout.activity_main);
+        nickname=findViewById(R.id.nicknameInput); record=findViewById(R.id.recordValue);
+        prefs=getSharedPreferences("defesa_prefs",MODE_PRIVATE);
+        String saved=prefs.getString("player_name",""); nickname.setText(saved);
+        findViewById(R.id.startGame).setOnClickListener(v -> {
+            String name=nickname.getText().toString().trim();
+            if(name.isEmpty()){nickname.setError("Digite seu apelido");return;}
+            prefs.edit().putString("player_name",name).apply();
+            startActivity(new Intent(this,GameActivity.class).putExtra("player",name));
         });
+        findViewById(R.id.openHistory).setOnClickListener(v -> startActivity(new Intent(this,HistoryActivity.class)));
     }
-
-    private void enterArcade() {
-        String nickname = binding.nicknameInput.getText().toString().trim();
-        if (nickname.isEmpty()) {
-            binding.nicknameInput.setError(getString(R.string.nickname_required));
-            binding.nicknameInput.requestFocus();
-            return;
-        }
-        if (nickname.length() < 3) {
-            binding.nicknameInput.setError(getString(R.string.nickname_invalid));
-            binding.nicknameInput.requestFocus();
-            return;
-        }
-        if (navigationPending) return;
-
-        navigationPending = true;
-        binding.enterButton.animate()
-                .scaleX(0.96f)
-                .scaleY(0.96f)
-                .setDuration(120)
-                .setListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        binding.enterButton.setScaleX(1f);
-                        binding.enterButton.setScaleY(1f);
-                        Intent intent = new Intent(MainActivity.this, ChallengeCenterActivity.class);
-                        intent.putExtra(AppContract.EXTRA_PLAYER_NAME, nickname);
-                        startActivity(intent);
-                        navigationPending = false;
-                    }
-                });
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        String lastModule = intent.getStringExtra(AppContract.EXTRA_LAST_MODULE);
-        if (lastModule != null) {
-            binding.nicknameInput.setText("");
-            Toast.makeText(this, getString(R.string.session_closed_after, lastModule), Toast.LENGTH_LONG).show();
-        }
-        navigationPending = false;
-    }
-
-    @Override protected void onResume() { super.onResume(); ActivityLog.lifecycle("MainActivity", "onResume"); }
-    @Override protected void onStop() { ActivityLog.lifecycle("MainActivity", "onStop"); super.onStop(); }
-    @Override protected void onDestroy() { ActivityLog.lifecycle("MainActivity", "onDestroy"); super.onDestroy(); }
+    @Override protected void onResume(){super.onResume(); if(record!=null)record.setText(String.valueOf(prefs.getInt("best_score",0)));}
 }
