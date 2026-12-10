@@ -7,7 +7,13 @@ Jogo de pênaltis feito para Android Studio, em Java e layouts XML. O projeto in
 1. No Android Studio, selecione **Open** e escolha esta pasta, a que contém `settings.gradle.kts`.
 2. Aguarde a sincronização do Gradle e inicie um emulador Android.
 3. Abra o Terminal integrado do Android Studio. Na raiz do projeto, execute `node backend/server.js` e deixe esse terminal aberto.
-4. Execute a configuração `app` no emulador. O app acessa o servidor pela URL `http://10.0.2.2:3000/api/matches`.
+4. Abra uma segunda aba de Terminal e crie o túnel do emulador para o computador:
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:3000 tcp:3000
+   ```
+
+5. Execute a configuração `app` no emulador. O app acessa o servidor por `http://127.0.0.1:3000/api/matches`. Repita o comando `adb reverse` sempre que reiniciar o emulador.
 
 O servidor usa apenas Node.js 18 ou superior e módulos nativos, sem `npm install`. Ele salva as partidas em `backend/matches.json`, arquivo que fica fora do Git.
 

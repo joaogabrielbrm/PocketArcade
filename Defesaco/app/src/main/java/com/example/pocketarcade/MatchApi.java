@@ -8,8 +8,8 @@ import java.nio.charset.StandardCharsets;
 
 /** REST client for the companion server in backend/server.js. */
 public final class MatchApi {
-    // Android emulator's host-loopback. Change to your computer's LAN IP on a physical device.
-    public static final String BASE_URL="http://10.0.2.2:3000/api/matches";
+    // Set up with: adb reverse tcp:3000 tcp:3000 (Android Studio emulator).
+    public static final String BASE_URL="http://127.0.0.1:3000/api/matches";
     private MatchApi(){}
     public static void post(String player,int score,int duration,boolean record) throws Exception {
         JSONObject body=new JSONObject(); body.put("player",player); body.put("date",java.time.Instant.now().toString());

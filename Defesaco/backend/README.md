@@ -10,7 +10,13 @@ Install Node.js 18 or newer, then from this folder run:
 node server.js
 ```
 
-Keep the server running while using the app in an Android Studio emulator. The app calls `http://10.0.2.2:3000/api/matches` (`10.0.2.2` forwards to the computer running the emulator).
+Keep the server running while using the app in an Android Studio emulator. In a second Android Studio Terminal tab, run this PowerShell command to forward the emulator's localhost port to the computer:
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:3000 tcp:3000
+```
+
+The app then calls `http://127.0.0.1:3000/api/matches`. Repeat the `adb reverse` command after every emulator restart.
 
 For a physical Android device, change `BASE_URL` in `MatchApi.java` to `http://YOUR_COMPUTER_LAN_IP:3000/api/matches`; connect both devices to the same network. Use an HTTPS host for an internet deployment and disable cleartext traffic in the manifest.
 
