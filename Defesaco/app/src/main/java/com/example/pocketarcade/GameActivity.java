@@ -52,8 +52,16 @@ public class GameActivity extends AppCompatActivity {
     }
     private void finishGame(){if(finished)return;finished=true;if(timer!=null)timer.cancel();if(shotTimer!=null)shotTimer.cancel();for(Button b:choices)b.setEnabled(false);
         int duration=(int)((System.currentTimeMillis()-started)/1000);android.content.SharedPreferences p=getSharedPreferences("defesa_prefs",MODE_PRIVATE);int old=p.getInt("best_score",0);boolean record=score>old;if(record)p.edit().putInt("best_score",score).apply();
-        ExecutorService ex=Executors.newSingleThreadExecutor();ex.execute(()->{try{MatchApi.post(player,score,duration,record);}catch(Exception e){android.util.Log.w("MatchApi","Partida mantida localmente; POST indisponível",e);}finally{ex.shutdown();}});
-        new AlertDialog.Builder(this).setTitle("Fim de jogo!").setMessage("Placar final: "+score+" pontos\n"+(record?"🏆 Novo recorde pessoal!":"Recorde: "+Math.max(old,score))+"\n"+(record?"Partida enviada ao histórico quando houver conexão.":"Resultado enviado ao histórico quando houver conexão."))
+        ExecutorService ex=Executors.newSingleThreadExecutor();ex.execute(()->{
+            try{
+                MatchApi.post(player,score,duration,record);
+                runOnUiThread(()->Toast.makeText(getApplicationContext(),"Partida registrada no histórico.",Toast.LENGTH_LONG).show());
+            }catch(Exception e){
+                android.util.Log.w("MatchApi","Não foi possível registrar a partida no WebService",e);
+                runOnUiThread(()->Toast.makeText(getApplicationContext(),"Falha ao registrar no histórico. Confira se o servidor está ativo.",Toast.LENGTH_LONG).show());
+            }finally{ex.shutdown();}
+        });
+        new AlertDialog.Builder(this).setTitle("Fim de jogo!").setMessage("Placar final: "+score+" pontos\n"+(record?"🏆 Novo recorde pessoal!":"Recorde: "+Math.max(old,score))+"\nEnviando resultado ao histórico...")
             .setCancelable(false).setPositiveButton("Jogar novamente",(d,w)->recreate()).setNegativeButton("Tela inicial",(d,w)->finish()).show();
     }
     @Override public void onBackPressed(){if(!finished)new AlertDialog.Builder(this).setTitle("Encerrar partida?").setMessage("Seu placar atual não será enviado ao histórico.").setNegativeButton("Continuar",null).setPositiveButton("Sair",(d,w)->{if(timer!=null)timer.cancel();if(shotTimer!=null)shotTimer.cancel();finish();}).show();else super.onBackPressed();}
