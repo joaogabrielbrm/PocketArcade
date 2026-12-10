@@ -28,3 +28,8 @@ Na tela **Histórico de Jogadas**, os dados vêm do `GET /api/matches`. É poss�
 - `app/`: aplicativo Android em Java e XML.
 - `backend/server.js`: WebService HTTP com persistência JSON em arquivo.
 - `backend/README.md`: detalhes dos endpoints e configuração para dispositivo físico.
+
+## Entrega
+
+Os arquivos de entrega estão em Entrega/: APK compilado, roteiro de narração/transcrição e instruções para gravar a apresentação. O repositório Git contém o código-fonte e a documentação; a pasta Entrega não publica o APK nem o vídeo no Git.
+

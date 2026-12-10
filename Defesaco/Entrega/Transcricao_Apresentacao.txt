@@ -1,0 +1,29 @@
+TRANSCRIÇÃO / TEXTO DE NARRAÇÃO — APRESENTAÇÃO DO DEFESAÇO
+
+Observação: este texto está preparado para ser narrado durante a gravação. Ele só deve ser identificado como transcrição final depois de a gravação conter essa narração.
+
+[INÍCIO — tela inicial do jogo]
+Olá! Este é o Defesaço, um jogo Android de defesa de pênaltis desenvolvido em Java com layouts XML. Na tela inicial é possível iniciar uma partida, consultar o histórico e conferir o recorde pessoal, que fica salvo no próprio aparelho.
+
+[INÍCIO DA PARTIDA]
+Para jogar, informo um apelido e começo a partida. O desafio dura trinta segundos. A cada cobrança, observo a pista corporal do batedor e escolho defender à esquerda, ao centro ou à direita. A pista pode ser uma finta, então é preciso decidir com atenção. O tempo para reagir diminui ao longo da partida.
+
+[DEMONSTRAÇÃO DA PARTIDA]
+Uma defesa correta soma pontos. Sequências de defesas corretas recebem pontuação maior. Quando escolho o lado errado, ou deixo o tempo da jogada acabar, perco pontos. Assim, não basta tocar nos botões: é necessário interpretar a pista e reagir antes do prazo. Ao fim do tempo, o jogo mostra a pontuação final e permite jogar novamente ou voltar à tela inicial.
+
+[RESULTADO E PERSISTÊNCIA]
+O recorde é mantido com SharedPreferences. Por isso, a melhor pontuação continua disponível localmente mesmo se o WebService estiver desligado. Ao terminar uma partida, o aplicativo tenta registrar o resultado no servidor.
+
+[HISTÓRICO]
+Na tela Histórico de Jogadas, o aplicativo consulta os dados do WebService e apresenta as partidas recentes e as maiores pontuações. As três melhores pontuações recebem destaque visual. Caso a consulta falhe ou não haja partidas, a tela informa a situação.
+
+[INTEGRAÇÃO HTTP E JSON — mostrar o servidor ou o cliente HTTP e a resposta no navegador]
+O registro usa uma requisição HTTP POST para /api/matches, com JSON contendo o apelido do jogador, a data, a pontuação, a duração em segundos e a indicação de novo recorde. Um exemplo do corpo é: {"player":"Ana","date":"2026-12-10T15:00:00Z","score":95,"durationSeconds":30,"newRecord":true}. O servidor valida e armazena os registros em backend/matches.json.
+
+A consulta usa HTTP GET em /api/matches. O servidor devolve os resultados em JSON; o aplicativo usa essa resposta para montar a lista de partidas recentes e o ranking. Não há uma lista fixa embutida no aplicativo para simular o histórico.
+
+[IMPLEMENTAÇÃO — mostrar os arquivos no Android Studio]
+A interface está em arquivos XML e as telas e regras estão implementadas em Java. O projeto Android fica na pasta app. A classe MatchApi faz as chamadas HTTP, e o backend em Node.js implementa os endpoints POST e GET. Para o emulador acessar o servidor local do computador, o servidor precisa permanecer em execução e deve ser criado o redirecionamento da porta 3000 com adb reverse tcp:3000 tcp:3000.
+
+[ENCERRAMENTO]
+Com isso, o Defesaço demonstra uma mecânica com regras e limite de tempo, navegação entre telas, pontuação, recorde local, RecyclerView no histórico e comunicação com um WebService JSON. Obrigado!

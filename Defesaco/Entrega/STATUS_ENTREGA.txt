@@ -1,0 +1,10 @@
+STATUS DOS ARQUIVOS DE ENTREGA
+
+Prontos:
+- Projeto Android Studio completo, em Java e XML.
+- APK de depuração compilado: Defesaco.apk.
+- Código-fonte e documentação do jogo e do WebService no repositório Git.
+- Roteiro em português para narrar a apresentação.
+- Vídeo curto de demonstração do histórico: Demonstracao_Historico.webm.
+
+Atenção: o vídeo curto mostra a tela Histórico de Jogadas e o retorno ao lançador do Android. Ele ainda não é a apresentação final solicitada: não contém uma partida completa nem narração. Grave a apresentação final usando o roteiro e substitua/adicione o vídeo final com áudio e transcrição fiel ao áudio.
