@@ -13,7 +13,7 @@ O servidor usa apenas Node.js 18 ou superior e módulos nativos, sem `npm instal
 
 ## Jogo
 
-Digite um apelido e defenda os chutes por 30 segundos. Cada defesa vale 10 pontos e sequências de três ou mais defesas valem 15. O recorde pessoal fica salvo no aparelho com `SharedPreferences`, mesmo se o WebService estiver desligado. Ao terminar, o app envia a partida com apelido, data, pontos, duração e indicador de novo recorde.
+Digite um apelido e defenda os chutes por 30 segundos. Cada defesa vale 10 pontos e sequências de três ou mais defesas valem 15. A pista mostra a direção indicada pelo corpo do batedor, mas pode ser uma finta; o lado real do chute só aparece depois da defesa. Há poucos segundos para reagir, com o tempo diminuindo durante a partida. Errar ou deixar o tempo da jogada acabar desconta pontos, com penalidades maiores nas rodadas avançadas. O recorde pessoal fica salvo no aparelho com `SharedPreferences`, mesmo se o WebService estiver desligado. Ao terminar, o app envia a partida com apelido, data, pontos, duração e indicador de novo recorde.
 
 Na tela **Histórico de Jogadas**, os dados vêm do `GET /api/matches`. É possível ver as dez partidas mais recentes e o top 10, com as três maiores pontuações destacadas. O endpoint também aceita resultados por `POST /api/matches`.
 
